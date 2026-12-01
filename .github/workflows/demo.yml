@@ -1,0 +1,15 @@
+name: Demo Workflow Manual
+on:
+workflow_dispatch:
+inputs:
+mensaje:
+description: 'Mensaje de texto para imprimir en consola'
+required: true
+default: 'Hola desde GitHub Actions en PontIA'
+type: string
+jobs:
+imprimir-mensaje:
+runs-on: ubuntu-latest
+steps:
+- name: Imprimir mensaje recibido por parámetro
+run: echo "Mensaje recibido: ${{ github.event.inputs.mensaje }}"
